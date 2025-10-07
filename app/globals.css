@@ -24,3 +24,67 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Utility classes matching the CSS variables (names without the leading --) */
+.text-gray { color: #3c4043; --text-gray: #3c4043; }
+
+.button-blue { background-color: #1a73e8; color: #ffffff; --button-blue: #1a73e8; }
+.button-blue:hover, .button-blue-hover { background-color: #5195ee; color: #ffffff; --button-blue-hover: #5195ee; }
+
+.button-dark { background-color: #202124; color: #ffffff; --button-dark: #202124; }
+.button-dark:hover, .button-dark-hover { background-color: #555658; color: #ffffff; --button-dark-hover: #555658; }
+
+.button-border-light { border-color: #dadce0; --button-border-light: #dadce0; }
+
+.logo-blue { color: #4285f4; --logo-blue: #4285f4; }
+.logo-green { color: #34a853; --logo-green: #34a853; }
+.logo-yellow { color: #fbbc05; --logo-yellow: #fbbc05; }
+.logo-red { color: #ea4335; --logo-red: #ea4335; }
+
+.text-blue { color: #1d9bf0; --text-blue: #1d9bf0; }
+
+/* Helper: allow SVG fills using currentColor (use .logo-... on the parent or the svg itself) */
+svg.use-current-color { fill: currentColor; }
+
+
+.no-copy {
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none; /* Firefox */
+  -ms-user-select: none; /* IE10+/Edge */
+  user-select: none; /* Standard */
+}
+
+/* Floating label helpers for inputs with .floating-label */
+.floating-label {
+  transition: transform 0.3s ease, opacity 0.3s ease, color 0.2s ease;
+}
+
+/* Default: hide label */
+.floating-group .floating-label {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* When input has a value but group is not focused: muted label color */
+.floating-group input:not(:placeholder-shown) ~ .floating-label {
+  opacity: 1;
+  transform: translateY(-0.4rem);
+}
+
+/* Focused state: override to blue */
+.floating-group:focus-within .floating-label {
+  opacity: 1;
+  transform: translateY(-0.4rem);
+  color: #1d9bf0;
+}
+
+/* Hide the visible placeholder text when input is focused for clean floating effect */
+input:focus::placeholder {
+  color: transparent;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px black inset !important;
+  -webkit-text-fill-color: white !important;
+  caret-color: white;
+}
