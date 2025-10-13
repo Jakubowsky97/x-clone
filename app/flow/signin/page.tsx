@@ -8,6 +8,7 @@ import SignUpWithApple from "@/components/signUp_appleBtn";
 import SignUpWithEmail from "@/components/signUp_emailBtn";
 import SignInWithEmail from "@/components/signIn_emailBtn";
 import { getCsrfToken, getSession } from "next-auth/react";
+import { doGoogleSignIn } from "@/app/actions";
 
 export default function FlowSignupPage({ csrfToken }: { csrfToken: string }) {
   const router = useRouter();
@@ -16,6 +17,19 @@ export default function FlowSignupPage({ csrfToken }: { csrfToken: string }) {
     // navigate back to homepage (adjust if you want a different route)
     router.push("/");
   };
+
+    const handleGoogleSignIn = async () => {
+
+    const result = await doGoogleSignIn();
+
+    if (result?.ok) {
+      router.push("/home");
+      router.refresh();
+    } else {
+      console.error("Error duri")
+    }
+  };
+
 
   return (
     <main className="flex min-h-screen flex-row  justify-between p-24 pr-0 bg-black">
@@ -28,7 +42,7 @@ export default function FlowSignupPage({ csrfToken }: { csrfToken: string }) {
           </div>
 
           <div className="flex flex-col gap-6">
-            <SignUpWithGoogle />
+            <SignUpWithGoogle onClick={() => handleGoogleSignIn()}/>
             <SignUpWithApple />
           </div>
           <div className="mt-2 flex flex-row gap-2 w-72">

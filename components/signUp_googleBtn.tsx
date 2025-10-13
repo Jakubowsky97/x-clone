@@ -1,8 +1,13 @@
-export default function SignUpWithGoogle() {
+interface Props {
+    onClick: () => void;
+}
+
+export default function SignUpWithGoogle({onClick}: Props) {
     return (
         <button
             aria-label="Sign up with Google"
             className="flex items-center justify-center bg-white hover:bg-gray-200 active:bg-gray-300 cursor-pointer border button-border-light rounded-4xl p-0.5 pr-6 w-72"
+            onClick={onClick}
         >
             <div className="flex items-center justify-center w-9 h-9 rounded-4xl ">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-5 h-5">

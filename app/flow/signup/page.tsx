@@ -7,6 +7,7 @@ import SignUpWithGoogle from "@/components/signUp_googleBtn";
 import SignUpWithApple from "@/components/signUp_appleBtn";
 import SignUpWithEmail from "@/components/signUp_emailBtn";
 import SignInWithEmail from "@/components/signIn_emailBtn";
+import { doGoogleSignIn } from "@/app/actions";
 
 export default function FlowSignupPage() {
   const router = useRouter();
@@ -14,6 +15,18 @@ export default function FlowSignupPage() {
   const close = () => {
     // navigate back to homepage (adjust if you want a different route)
     router.push("/");
+  };
+
+  const handleGoogleSignIn = async () => {
+
+    const result = await doGoogleSignIn();
+
+    if (result?.ok) {
+      router.push("/home");
+      router.refresh();
+    } else {
+      console.error("Error duri")
+    }
   };
 
   return (
@@ -27,7 +40,7 @@ export default function FlowSignupPage() {
           </div>
 
           <div className="flex flex-col gap-6">
-            <SignUpWithGoogle />
+            <SignUpWithGoogle onClick={() => handleGoogleSignIn()} />
             <SignUpWithApple />
           </div>
           <div className="mt-2 flex flex-row gap-2 w-72">
