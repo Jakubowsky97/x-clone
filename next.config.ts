@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
     return config;
   },
   images: {
-    remotePatterns: [new URL('https://abs.twimg.com/sticky/default_profile_images/default_profile_x96.png')],
+    remotePatterns: [new URL('https://abs.twimg.com/sticky/default_profile_images/default_profile_x96.png'), new URL('https://lh3.googleusercontent.com/**  ')],
   },
 };
 

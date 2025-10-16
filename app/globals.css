@@ -27,6 +27,9 @@ body {
 
 /* Utility classes matching the CSS variables (names without the leading --) */
 .text-gray { color: #3c4043; --text-gray: #3c4043; }
+.main-text { color: #E7E9EA }
+.secondary-text { color: #71767B }
+.blue-button { background-color: #1d9bf0; color: white;}
 
 .button-blue { background-color: #1a73e8; color: #ffffff; --button-blue: #1a73e8; }
 .button-blue:hover, .button-blue-hover { background-color: #5195ee; color: #ffffff; --button-blue-hover: #5195ee; }
